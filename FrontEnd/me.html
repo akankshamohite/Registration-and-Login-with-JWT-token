@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile</title>
+</head>
+<body>
+  <h2>Your Profile</h2>
+  <div id="profile"></div>
+
+  <script>
+    async function loadProfile() {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        document.getElementById("profile").innerText = "Not logged in!";
+        return;
+      }
+
+      const res = await fetch("http://127.0.0.1:8000/me", {
+        method: "GET",
+        headers: { "Authorization": "Bearer " + token }
+      });
+
+      const data = await res.json();
+      if (data.username) {
+        document.getElementById("profile").innerText = 
+          `Hello, ${data.firstname} ${data.lastname} (${data.username})`;
+      } else {
+        document.getElementById("profile").innerText = data.detail || "Error";
+      }
+    }
+    loadProfile();
+  </script>
+</body>
+</html>
